@@ -1,0 +1,705 @@
+:root {
+  --bg: #050816;
+  --bg-2: #0b1026;
+  --blue: #8aa8ff;
+  --violet: #b9a4ff;
+  --white: #f5f3ff;
+  --muted: #a8adc5;
+  --px: 0;
+  --py: 0;
+  --serif: var(--font-serif), "Cormorant Garamond", Georgia, serif;
+  --sans: var(--font-sans), Inter, system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--bg);
+}
+
+body {
+  color: var(--white);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- Небо ---------- */
+
+.sky {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+  pointer-events: none;
+}
+
+.sky-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+}
+
+.nebula {
+  position: absolute;
+  inset: -8%;
+  opacity: 0;
+  transition: opacity 2.4s ease;
+  transform: translate3d(calc(var(--px) * -10px), calc(var(--py) * -10px), 0);
+}
+
+.nebula[data-on="true"] {
+  opacity: 1;
+}
+
+.nebula-intro {
+  background: radial-gradient(ellipse 55% 45% at 50% 52%, rgb(138 168 255 / 0.11), transparent 70%);
+}
+
+.nebula-universe {
+  background:
+    radial-gradient(ellipse 45% 40% at 22% 30%, rgb(138 168 255 / 0.12), transparent 70%),
+    radial-gradient(ellipse 50% 45% at 78% 72%, rgb(185 164 255 / 0.11), transparent 70%);
+}
+
+.nebula-shooting {
+  background:
+    radial-gradient(ellipse 80% 40% at 50% 104%, rgb(138 168 255 / 0.17), transparent 70%),
+    radial-gradient(ellipse 40% 30% at 85% 8%, rgb(185 164 255 / 0.1), transparent 70%);
+}
+
+.nebula-constellation {
+  background:
+    radial-gradient(circle at 50% 40%, rgb(185 164 255 / 0.14), transparent 46%),
+    radial-gradient(ellipse 70% 30% at 20% 90%, rgb(138 168 255 / 0.08), transparent 70%);
+}
+
+.nebula-final {
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 46%, rgb(185 164 255 / 0.1), transparent 70%),
+    radial-gradient(ellipse 90% 35% at 50% 108%, rgb(200 170 235 / 0.13), transparent 70%);
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 55%, rgb(2 3 10 / 0.7) 100%);
+}
+
+/* ---------- Сцены ---------- */
+
+.stage {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  outline: none;
+}
+
+.scene-center,
+.final {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* safe: на низких экранах содержимое не обрезается сверху */
+  justify-content: safe center;
+  padding: max(24px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom));
+}
+
+.stack {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(18px, 4vh, 36px);
+  width: 100%;
+  max-width: 780px;
+  text-align: center;
+}
+
+.eyebrow {
+  font-size: 0.7rem;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--violet);
+}
+
+.headline {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(2rem, 5.2vw, 3.6rem);
+  line-height: 1.22;
+  text-wrap: balance;
+  text-shadow:
+    0 0 32px rgb(5 8 22 / 0.95),
+    0 0 12px rgb(5 8 22 / 0.8);
+}
+
+.headline-small {
+  font-size: clamp(1.45rem, 3.4vw, 2.4rem);
+  line-height: 1.38;
+  max-width: 680px;
+}
+
+.rule {
+  display: block;
+  width: 72px;
+  height: 1px;
+  flex-shrink: 0;
+  background: linear-gradient(90deg, transparent, var(--violet), transparent);
+}
+
+/* ---------- Кнопки ---------- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 13px 28px;
+  border: 1px solid rgb(185 164 255 / 0.36);
+  border-radius: 999px;
+  background: rgb(11 16 38 / 0.65);
+  color: var(--white);
+  font: 400 0.87rem/1.3 var(--sans);
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    border-color 0.4s,
+    background-color 0.4s,
+    box-shadow 0.4s,
+    transform 0.2s;
+}
+
+.button svg {
+  flex-shrink: 0;
+  color: var(--violet);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 4px;
+}
+
+.button:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) {
+  .button:hover {
+    border-color: rgb(185 164 255 / 0.8);
+    background: rgb(40 40 86 / 0.7);
+    box-shadow: 0 0 34px rgb(138 168 255 / 0.28);
+  }
+}
+
+.button-quiet {
+  border-color: rgb(168 173 197 / 0.22);
+  background: transparent;
+  color: var(--muted);
+}
+
+/* ---------- Вселенная ---------- */
+
+.universe {
+  overflow: hidden;
+}
+
+.universe-content {
+  position: absolute;
+  inset: 0;
+}
+
+.universe-header,
+.universe-footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-inline: 20px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.universe-header {
+  top: max(clamp(24px, 6vh, 64px), env(safe-area-inset-top));
+}
+
+.universe-footer {
+  bottom: max(14px, env(safe-area-inset-bottom));
+  gap: 10px;
+}
+
+.hint {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  text-wrap: balance;
+}
+
+.progress {
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.dots {
+  display: flex;
+  gap: 12px;
+}
+
+.dots span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgb(168 173 197 / 0.3);
+  transition:
+    background-color 0.6s,
+    box-shadow 0.6s;
+}
+
+.dots span[data-on="true"] {
+  background: var(--white);
+  box-shadow: 0 0 10px 2px var(--violet);
+}
+
+.footer-action {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  pointer-events: auto;
+}
+
+.star-layer {
+  position: absolute;
+  inset: 0;
+  transform: translate3d(calc(var(--px) * -12px), calc(var(--py) * -9px), 0);
+}
+
+.map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.map-tall {
+  display: none;
+}
+
+.map-line {
+  stroke: rgb(138 168 255 / 0.24);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.map-line-lit {
+  stroke: rgb(205 192 255 / 0.7);
+}
+
+.decor-star,
+.star {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  translate: -50% -50%;
+}
+
+.decor-star {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--white);
+  box-shadow: 0 0 10px 2px rgb(138 168 255 / 0.6);
+}
+
+.star {
+  width: 72px;
+  height: 72px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--white);
+  cursor: pointer;
+  outline: none;
+  touch-action: manipulation;
+}
+
+.star-body {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.star-halo,
+.star-ring,
+.star-shape {
+  grid-area: 1 / 1;
+}
+
+.star-halo {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(185 164 255 / 0.55), rgb(138 168 255 / 0.14) 40%, transparent 70%);
+  animation: breathe 4.5s ease-in-out var(--delay) infinite;
+}
+
+.star-ring {
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgb(245 243 255 / 0.2);
+  border-radius: 50%;
+  transition:
+    border-color 0.4s,
+    transform 0.6s;
+}
+
+.star-shape {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  fill: var(--white);
+  filter: drop-shadow(0 0 6px var(--blue));
+}
+
+.star[data-visited="true"] .star-shape {
+  fill: #ddd3ff;
+  filter: drop-shadow(0 0 9px var(--violet));
+}
+
+.star[data-visited="true"] .star-ring {
+  border-color: rgb(185 164 255 / 0.55);
+}
+
+.star-label {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  translate: -50% 0;
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  white-space: nowrap;
+  color: var(--muted);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.star[data-visited="true"] .star-label,
+.star:focus-visible .star-label {
+  opacity: 1;
+}
+
+.star:focus-visible .star-ring {
+  border: 2px solid var(--blue);
+  transform: scale(1.25);
+}
+
+.star:active .star-body {
+  transform: scale(0.92);
+}
+
+@media (hover: hover) {
+  .star:hover .star-body {
+    transform: scale(1.22);
+  }
+
+  .star:hover .star-ring {
+    border-color: rgb(245 243 255 / 0.6);
+  }
+
+  .star:hover .star-label {
+    opacity: 1;
+  }
+}
+
+.star[data-active="true"] .star-body {
+  transform: scale(1.8);
+}
+
+@media (orientation: portrait) {
+  .map-wide {
+    display: none;
+  }
+
+  .map-tall {
+    display: block;
+  }
+
+  .decor-star,
+  .star {
+    left: var(--xt);
+    top: var(--yt);
+  }
+}
+
+/* Телефон в альбомной ориентации */
+@media (max-height: 500px) {
+  .universe-header {
+    top: 10px;
+  }
+
+  .universe-footer {
+    gap: 4px;
+    bottom: 6px;
+  }
+
+  .dots {
+    display: none;
+  }
+
+  .star-layer {
+    top: -4%;
+    bottom: 8%;
+  }
+}
+
+/* ---------- Карточка ---------- */
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  overflow-y: auto;
+  padding: 20px;
+  background: rgb(3 5 16 / 0.66);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 16px;
+  width: min(480px, 100%);
+  padding: clamp(28px, 6vw, 46px) clamp(20px, 5vw, 44px);
+  border: 1px solid rgb(185 164 255 / 0.22);
+  border-radius: 24px;
+  background: linear-gradient(170deg, rgb(22 27 60 / 0.95), rgb(9 13 32 / 0.97));
+  box-shadow:
+    0 30px 90px rgb(0 0 0 / 0.55),
+    0 0 70px rgb(138 168 255 / 0.12),
+    inset 0 1px 0 rgb(245 243 255 / 0.07);
+  text-align: center;
+}
+
+.card-star {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  fill: var(--white);
+  filter: drop-shadow(0 0 10px var(--violet));
+}
+
+.card-title {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.5rem;
+  color: var(--blue);
+}
+
+.card-question {
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 5.5vw, 2rem);
+  line-height: 1.34;
+  text-wrap: balance;
+}
+
+.card-note {
+  margin-bottom: 6px;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+/* ---------- Падающая звезда ---------- */
+
+.shooting-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.shooting-text {
+  flex-shrink: 0;
+  min-height: 300px;
+  justify-content: center;
+  margin-top: 12vh;
+}
+
+/* ---------- Созвездие ---------- */
+
+.constellation-scene {
+  gap: clamp(8px, 2vh, 24px);
+}
+
+.constellation-frame {
+  flex-shrink: 0;
+  width: min(88vw, 48vh, 560px);
+  aspect-ratio: 1;
+  transform: translate3d(calc(var(--px) * -8px), calc(var(--py) * -8px), 0);
+}
+
+.constellation {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.astrolabe {
+  fill: none;
+  stroke: rgb(138 168 255 / 0.16);
+  stroke-width: 1;
+}
+
+.astrolabe-ticks {
+  stroke-width: 7;
+  stroke-dasharray: 1 13.45;
+}
+
+.constellation-line {
+  stroke: rgb(188 190 255 / 0.55);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+}
+
+.node-glow {
+  animation: shimmer 5s ease-in-out infinite;
+}
+
+.node-rays {
+  stroke: rgb(245 243 255 / 0.45);
+  stroke-width: 0.8;
+}
+
+@media (max-height: 560px) and (orientation: landscape) {
+  .constellation-scene {
+    flex-direction: row;
+    justify-content: center;
+    gap: 24px;
+  }
+
+  .constellation-frame {
+    width: min(40vw, 84vh);
+  }
+
+  .constellation-scene .stack {
+    max-width: 440px;
+  }
+}
+
+/* ---------- Финал ---------- */
+
+.final {
+  overflow-x: hidden;
+}
+
+.final-memory {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(96vw, 94vh);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  opacity: 0.13;
+  pointer-events: none;
+}
+
+.final-body {
+  flex-shrink: 0;
+  margin-block: auto;
+}
+
+.wishes {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.25rem, 3vw, 1.65rem);
+  color: var(--muted);
+}
+
+.signature {
+  position: relative;
+  flex-shrink: 0;
+  padding-top: 24px;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* ---------- Анимации и спокойный режим ---------- */
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scale(0.88);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.14);
+  }
+}
+
+@keyframes shimmer {
+  0%,
+  100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .nebula {
+    transition-duration: 0.8s !important;
+  }
+}
