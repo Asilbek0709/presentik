@@ -6,6 +6,7 @@ import { texts } from "@/data/scenes";
 import { fadeUp } from "@/lib/animations";
 import { ConstellationArt } from "./ConstellationScene";
 import { SceneTransition } from "./SceneTransition";
+import { TheStar } from "./TheStar";
 
 export function FinalScene({ onReplay }: { onReplay: () => void }) {
   const appear = (delay: number) => ({
@@ -22,6 +23,10 @@ export function FinalScene({ onReplay }: { onReplay: () => void }) {
         <ConstellationArt animate={false} />
       </div>
       <div className="stack final-body">
+        {/* «Та самая» звезда остаётся и на последнем экране */}
+        <motion.svg className="final-star" viewBox="-50 -50 100 100" aria-hidden="true" {...appear(0.2)}>
+          <TheStar />
+        </motion.svg>
         <motion.h2 className="headline" {...appear(0.6)}>
           {texts.final.message}
         </motion.h2>

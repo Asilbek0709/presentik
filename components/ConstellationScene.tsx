@@ -5,9 +5,12 @@ import { ArrowRight } from "lucide-react";
 import { constellation, texts } from "@/data/scenes";
 import { fadeUp } from "@/lib/animations";
 import { SceneTransition } from "./SceneTransition";
+import { TheStar } from "./TheStar";
 
 const START = 0.8;
 const STEP = 0.36;
+/** Узел, на котором разгорается «та самая» звезда. */
+const CHOSEN = 4;
 
 /** Момент, когда до узла доходит первая линия. */
 const nodeDelay = (index: number) => {
@@ -17,7 +20,7 @@ const nodeDelay = (index: number) => {
 };
 
 /** Рисунок созвездия с кольцами астролябии. Используется и в финале — уже без анимации. */
-export function ConstellationArt({ animate }: { animate: boolean }) {
+export function ConstellationArt({ animate, flareDelay }: { animate: boolean; flareDelay?: number }) {
   const { nodes, edges } = constellation;
   return (
     <svg className="constellation" viewBox="0 0 600 600" aria-hidden="true">
@@ -36,6 +39,12 @@ export function ConstellationArt({ animate }: { animate: boolean }) {
         <ellipse cx="300" cy="300" rx="286" ry="108" transform="rotate(-24 300 300)" />
       </g>
 
+      {/* Когда загорается «та самая», остальные звёзды чуть отступают */}
+      <motion.g
+        initial={{ opacity: 1 }}
+        animate={{ opacity: flareDelay === undefined ? 1 : 0.55 }}
+        transition={{ delay: flareDelay, duration: 2 }}
+      >
       {edges.map(([from, to], i) => (
         <motion.line
           key={`${from}-${to}`}
@@ -76,6 +85,19 @@ export function ConstellationArt({ animate }: { animate: boolean }) {
           )}
         </motion.g>
       ))}
+      </motion.g>
+
+      {flareDelay !== undefined && (
+        <g transform={`translate(${nodes[CHOSEN].x} ${nodes[CHOSEN].y})`}>
+          <motion.g
+            initial={{ opacity: 0, scale: animate ? 0.2 : 1 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: flareDelay, duration: 2.2, ease: "easeOut" }}
+          >
+            <TheStar />
+          </motion.g>
+        </g>
+      )}
     </svg>
   );
 }
@@ -90,12 +112,13 @@ export function ConstellationScene({ reducedMotion, onContinue }: Props) {
   const words = texts.constellation.text.split(" ");
   const textStart = animate ? 2.4 : 0.2;
   const wordStep = animate ? 0.28 : 0;
-  const buttonDelay = animate ? textStart + words.length * wordStep + 0.8 : 0.6;
+  const highlightDelay = animate ? textStart + words.length * wordStep + 1.4 : 0.4;
+  const buttonDelay = animate ? highlightDelay + 1.8 : 0.6;
 
   return (
     <SceneTransition label={texts.constellation.label} className="scene-center constellation-scene">
       <div className="constellation-frame">
-        <ConstellationArt animate={animate} />
+        <ConstellationArt animate={animate} flareDelay={highlightDelay} />
       </div>
       <div className="stack">
         <p className="headline headline-small">
@@ -110,6 +133,9 @@ export function ConstellationScene({ reducedMotion, onContinue }: Props) {
             </motion.span>
           ))}
         </p>
+        <motion.p className="highlight" variants={fadeUp} initial="hidden" animate="visible" custom={highlightDelay}>
+          {texts.constellation.highlight}
+        </motion.p>
         <motion.div variants={fadeUp} initial="hidden" animate="visible" custom={buttonDelay}>
           <button type="button" className="button" onClick={onContinue}>
             {texts.constellation.button}

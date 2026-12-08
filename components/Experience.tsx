@@ -8,6 +8,7 @@ import type { SceneId } from "@/types";
 import { ConstellationScene } from "./ConstellationScene";
 import { FinalScene } from "./FinalScene";
 import { IntroScene } from "./IntroScene";
+import { MusicToggle } from "./MusicToggle";
 import { ShootingStar } from "./ShootingStar";
 import { StarField } from "./StarField";
 import { UniverseScene } from "./UniverseScene";
@@ -45,6 +46,7 @@ export function Experience() {
   return (
     <MotionConfig reducedMotion="user">
       <StarField scene={scene} warping={warping} reducedMotion={reducedMotion} />
+      <MusicToggle />
       <main className="stage">
         <AnimatePresence mode="wait">
           {scene === "intro" && (

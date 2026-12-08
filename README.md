@@ -86,11 +86,17 @@ git commit -m "A Little Universe"
 | Текст созвездия | `data/scenes.ts` → `texts.constellation` |
 | Финальное послание и пожелания | `data/scenes.ts` → `texts.final.message`, `texts.final.wishes` |
 | **Подпись** внизу | `data/scenes.ts` → `texts.final.signature` |
+| Желание на падающей звезде | `data/scenes.ts` → `texts.shooting` |
+| Музыка: аккорды и громкость | `lib/ambient.ts` |
+| «Та самая» звезда: на каком узле созвездия | `components/ConstellationScene.tsx` → `CHOSEN` |
 | Название вкладки и превью ссылки | `data/scenes.ts` → `texts.meta` |
 | Расположение звёзд и форма созвездия | `data/scenes.ts` → `starLayout`, `constellation` |
+| Буква, в которую складываются пять звёзд | `data/scenes.ts` → `letterLayout`, `letterSegments` |
 | Цвета | `app/globals.css` → `:root` (цвета звёзд на canvas: `hooks/useStarField.ts` → `COLORS`) |
 
 Карта рассчитана на пять вопросов. Если добавить звёзды, добавьте им координаты в `starLayout` и замените слово «пять» в `texts.universe.complete`.
+
+Музыка по умолчанию выключена и включается кнопкой в правом верхнем углу. На iPhone с выключенным звуком (переключатель сбоку) её может быть не слышно.
 
 ## Структура
 
