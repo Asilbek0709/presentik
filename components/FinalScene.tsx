@@ -1,14 +1,24 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { RotateCcw } from "lucide-react";
+import { useCallback, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { texts } from "@/data/scenes";
 import { fadeUp } from "@/lib/animations";
 import { ConstellationArt } from "./ConstellationScene";
 import { SceneTransition } from "./SceneTransition";
+import { SecretMessage } from "./SecretMessage";
 import { TheStar } from "./TheStar";
 
 export function FinalScene({ onReplay }: { onReplay: () => void }) {
+  const [open, setOpen] = useState(false);
+  const starRef = useRef<HTMLButtonElement>(null);
+  const close = useCallback(() => {
+    setOpen(false);
+    requestAnimationFrame(() => starRef.current?.focus({ preventScroll: true }));
+  }, []);
+
   const appear = (delay: number) => ({
     variants: fadeUp,
     initial: "hidden",
@@ -22,11 +32,25 @@ export function FinalScene({ onReplay }: { onReplay: () => void }) {
       <div className="final-memory">
         <ConstellationArt animate={false} />
       </div>
-      <div className="stack final-body">
-        {/* «Та самая» звезда остаётся и на последнем экране */}
-        <motion.svg className="final-star" viewBox="-50 -50 100 100" aria-hidden="true" {...appear(0.2)}>
-          <TheStar />
-        </motion.svg>
+      <div className="stack final-body" inert={open}>
+        {/* «Та самая» звезда: касание открывает письмо */}
+        <motion.div className="secret" {...appear(0.2)}>
+          <button
+            ref={starRef}
+            type="button"
+            className="secret-star"
+            aria-haspopup="dialog"
+            aria-label={texts.secret.label}
+            onClick={() => setOpen(true)}
+          >
+            <svg className="final-star" viewBox="-50 -50 100 100" aria-hidden="true">
+              <TheStar />
+            </svg>
+          </button>
+          <motion.span className="secret-hint" aria-hidden="true" {...appear(4)}>
+            {texts.secret.hint}
+          </motion.span>
+        </motion.div>
         <motion.h2 className="headline" {...appear(0.6)}>
           {texts.final.message}
         </motion.h2>
@@ -44,6 +68,10 @@ export function FinalScene({ onReplay }: { onReplay: () => void }) {
       <motion.footer className="signature" lang="en" {...appear(3)}>
         {texts.final.signature}
       </motion.footer>
+      {createPortal(
+        <AnimatePresence>{open && <SecretMessage onClose={close} />}</AnimatePresence>,
+        document.body,
+      )}
     </SceneTransition>
   );
 }

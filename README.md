@@ -89,6 +89,8 @@ git commit -m "A Little Universe"
 | Желание на падающей звезде | `data/scenes.ts` → `texts.shooting` |
 | Музыка: аккорды и громкость | `lib/ambient.ts` |
 | «Та самая» звезда: на каком узле созвездия | `components/ConstellationScene.tsx` → `CHOSEN` |
+| **Секретное письмо** на последнем экране | `data/scenes.ts` → `texts.secret` |
+| Картинка превью ссылки | `app/opengraph-image.png` (1200 × 630) |
 | Название вкладки и превью ссылки | `data/scenes.ts` → `texts.meta` |
 | Расположение звёзд и форма созвездия | `data/scenes.ts` → `starLayout`, `constellation` |
 | Буква, в которую складываются пять звёзд | `data/scenes.ts` → `letterLayout`, `letterSegments` |

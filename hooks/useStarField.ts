@@ -25,6 +25,7 @@ interface Mote {
   phase: number;
 }
 
+const SPARK_LIFE = 1.4;
 const COLORS = ["245,243,255", "138,168,255", "185,164,255"];
 const MARGIN = 40;
 const rand = (min: number, max: number) => min + Math.random() * (max - min);
@@ -117,6 +118,7 @@ export function useStarField(canvasRef: RefObject<HTMLCanvasElement | null>, opt
     let reveal = optionsRef.current.expanded ? 1 : 0;
     const pointer = { x: 0, y: 0 };
     const eased = { x: 0, y: 0 };
+    const sparks: { x: number; y: number; age: number; turn: number }[] = [];
 
     const makeStar = (extra: boolean): Star => {
       const roll = Math.random();
@@ -232,6 +234,36 @@ export function useStarField(canvasRef: RefObject<HTMLCanvasElement | null>, opt
         ctx.globalAlpha = 0.12 + 0.11 * Math.sin(t * 0.7 + mote.phase);
         ctx.drawImage(glows[2], x - mote.r, mote.y - eased.y * 30 - mote.r, mote.r * 2, mote.r * 2);
       }
+
+      // Искры там, где коснулись пустого неба
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const spark = sparks[i];
+        spark.age += dt;
+        const life = 1 - spark.age / SPARK_LIFE;
+        if (life <= 0) {
+          sparks.splice(i, 1);
+          continue;
+        }
+        const grow = Math.sin(Math.min(1, spark.age / SPARK_LIFE) * Math.PI);
+        const glow = 20 + grow * 26;
+        ctx.globalAlpha = life;
+        ctx.drawImage(glows[2], spark.x - glow / 2, spark.y - glow / 2, glow, glow);
+        ctx.strokeStyle = "#F5F3FF";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        const ray = 4 + grow * 11;
+        ctx.moveTo(spark.x - ray, spark.y);
+        ctx.lineTo(spark.x + ray, spark.y);
+        ctx.moveTo(spark.x, spark.y - ray);
+        ctx.lineTo(spark.x, spark.y + ray);
+        ctx.stroke();
+        ctx.fillStyle = "#F5F3FF";
+        const spread = 6 + (1 - life) * 34;
+        for (let j = 0; j < 6; j++) {
+          const angle = spark.turn + (j * Math.PI) / 3;
+          ctx.fillRect(spark.x + Math.cos(angle) * spread, spark.y + Math.sin(angle) * spread, 1.6, 1.6);
+        }
+      }
       ctx.globalAlpha = 1;
     };
 
@@ -263,6 +295,13 @@ export function useStarField(canvasRef: RefObject<HTMLCanvasElement | null>, opt
       pointer.y = (event.clientY / window.innerHeight) * 2 - 1;
     };
 
+    const onTap = (event: PointerEvent) => {
+      const target = event.target as Element | null;
+      if (target?.closest("button, .overlay")) return;
+      if (sparks.length >= 24) sparks.shift();
+      sparks.push({ x: event.clientX, y: event.clientY, age: 0, turn: rand(0, Math.PI) });
+    };
+
     resize();
     window.addEventListener("resize", resize);
 
@@ -274,6 +313,7 @@ export function useStarField(canvasRef: RefObject<HTMLCanvasElement | null>, opt
       draw(0, 0);
     } else {
       window.addEventListener("pointermove", onPointer, { passive: true });
+      window.addEventListener("pointerdown", onTap, { passive: true });
       frame = requestAnimationFrame(loop);
     }
 
@@ -281,6 +321,7 @@ export function useStarField(canvasRef: RefObject<HTMLCanvasElement | null>, opt
       cancelAnimationFrame(frame);
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", onPointer);
+      window.removeEventListener("pointerdown", onTap);
       redrawRef.current = () => {};
     };
   }, [canvasRef, reducedMotion]);

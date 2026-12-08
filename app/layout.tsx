@@ -22,6 +22,7 @@ export const metadata: Metadata = {
   title: texts.meta.title,
   description: texts.meta.description,
   openGraph: { title: texts.meta.title, description: texts.meta.description, type: "website", locale: "ru_RU" },
+  twitter: { card: "summary_large_image" },
   // Личная ссылка: просим поисковики не индексировать страницу
   robots: { index: false, follow: false },
 };
